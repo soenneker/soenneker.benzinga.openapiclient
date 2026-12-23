@@ -6569,7 +6569,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DomainCallsListResponse"
+                  "$ref": "#/components/schemas/DeliveryApiGetConferenceCalls200ResponseSchema"
                 }
               }
             }
@@ -6602,8 +6602,7 @@
         ],
         "servers": [
           {
-            "url": "https://api.benzinga.com",
-            "description": "PROD"
+            "url": "/"
           }
         ]
       }
@@ -6706,8 +6705,7 @@
         ],
         "servers": [
           {
-            "url": "https://api.benzinga.com",
-            "description": "PROD"
+            "url": "/"
           }
         ]
       }
@@ -6786,7 +6784,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DomainSummariesListResponse"
+                  "$ref": "#/components/schemas/DeliveryApiGetSummaries200ResponseSchema"
                 }
               }
             }
@@ -6819,8 +6817,7 @@
         ],
         "servers": [
           {
-            "url": "https://api.benzinga.com",
-            "description": "PROD"
+            "url": "/"
           }
         ]
       }
@@ -6883,8 +6880,7 @@
         ],
         "servers": [
           {
-            "url": "https://api.benzinga.com",
-            "description": "PROD"
+            "url": "/"
           }
         ]
       }
@@ -14525,63 +14521,6 @@
           }
         }
       },
-      "DomainCallsListResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DomainCallDetail"
-            }
-          },
-          "message": {
-            "type": "string",
-            "example": "Successfully fetched calls"
-          },
-          "pagination": {
-            "$ref": "#/components/schemas/DomainPagination"
-          }
-        }
-      },
-      "DomainPagination": {
-        "type": "object",
-        "properties": {
-          "hits": {
-            "type": "integer",
-            "description": "Total number of matching results"
-          },
-          "page": {
-            "type": "integer",
-            "description": "Current page number"
-          },
-          "page_count": {
-            "type": "integer",
-            "description": "Total number of pages"
-          },
-          "page_size": {
-            "type": "integer",
-            "description": "Number of results per page"
-          }
-        }
-      },
-      "DomainSummariesListResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DomainSummaries"
-            }
-          },
-          "message": {
-            "type": "string",
-            "example": "Successfully fetched summaries"
-          },
-          "pagination": {
-            "$ref": "#/components/schemas/DomainPagination"
-          }
-        }
-      },
       "DomainAudioTypeMeta": {
         "type": "object",
         "properties": {
@@ -19817,6 +19756,10 @@
           "type": "string"
         }
       },
+      "DeliveryApiGetConferenceCalls200ResponseSchema": {
+        "type": "object",
+        "additionalProperties": {}
+      },
       "DeliveryApiGetConferenceCalls400ResponseSchema": {
         "type": "object",
         "additionalProperties": {
@@ -19840,6 +19783,10 @@
         "additionalProperties": {
           "type": "string"
         }
+      },
+      "DeliveryApiGetSummaries200ResponseSchema": {
+        "type": "object",
+        "additionalProperties": {}
       },
       "DeliveryApiGetSummaries400ResponseSchema": {
         "type": "object",
@@ -23209,6 +23156,10 @@
         "type": "string"
       }
     },
+    "DeliveryApiGetConferenceCalls200Response": {
+      "type": "object",
+      "additionalProperties": {}
+    },
     "DeliveryApiGetConferenceCalls400Response": {
       "type": "object",
       "additionalProperties": {
@@ -23232,6 +23183,10 @@
       "additionalProperties": {
         "type": "string"
       }
+    },
+    "DeliveryApiGetSummaries200Response": {
+      "type": "object",
+      "additionalProperties": {}
     },
     "DeliveryApiGetSummaries400Response": {
       "type": "object",

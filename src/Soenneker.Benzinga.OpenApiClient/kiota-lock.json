@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "0AD5FD451AE922DA5D89ACB7DE97EC87682D1B7CDC7579EF0B98F656D5FDB06B6E08DE4A5531CF9F38584939DCA26DE062FDC93BAC8E6441A7B9B08372DDC36E",
+  "descriptionHash": "CD36373AEC1C29A80B83DED884E709AE23A47DBA71EC4D62CBF3BD899251E8DF3411F92A4F2A338EAE241A68D999658C317952B5409584B62EA3AFA3B0950434",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.38.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "BenzingaOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Benzinga.OpenApiClient",

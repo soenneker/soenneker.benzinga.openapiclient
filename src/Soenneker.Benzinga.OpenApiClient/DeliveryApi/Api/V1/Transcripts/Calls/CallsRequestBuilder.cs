@@ -49,18 +49,18 @@ namespace Soenneker.Benzinga.OpenApiClient.DeliveryApi.Api.V1.Transcripts.Calls
         /// <summary>
         /// Retrieve a list of calls with optional filtering and pagination. By default, only COMPLETED calls are returned. Use status=ALL to return all statuses, or status=SCHEDULED for upcoming calls that have not started yet.Each call in the list carries its metadata and its transcripts&apos; text only. Segments, summary, recordings (audio/HLS), PDF and asset links, and participants are not included; fetch them per call from GET /api/v1/transcripts/calls/{call_id}. With info_only=true the transcripts are left out as well.A page with no matching calls is a 200 with &quot;data&quot;: [] and the usual pagination. An unknown status, or a from/to that is not a valid date, is a 400.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Benzinga.OpenApiClient.Models.DomainCallsListResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetConferenceCalls200ResponseSchema"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetConferenceCalls400ResponseSchema">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetConferenceCalls500ResponseSchema">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Benzinga.OpenApiClient.Models.DomainCallsListResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Benzinga.OpenApiClient.DeliveryApi.Api.V1.Transcripts.Calls.CallsRequestBuilder.CallsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetConferenceCalls200ResponseSchema?> GetAsync(Action<RequestConfiguration<global::Soenneker.Benzinga.OpenApiClient.DeliveryApi.Api.V1.Transcripts.Calls.CallsRequestBuilder.CallsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Benzinga.OpenApiClient.Models.DomainCallsListResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.Benzinga.OpenApiClient.DeliveryApi.Api.V1.Transcripts.Calls.CallsRequestBuilder.CallsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetConferenceCalls200ResponseSchema> GetAsync(Action<RequestConfiguration<global::Soenneker.Benzinga.OpenApiClient.DeliveryApi.Api.V1.Transcripts.Calls.CallsRequestBuilder.CallsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -71,7 +71,7 @@ namespace Soenneker.Benzinga.OpenApiClient.DeliveryApi.Api.V1.Transcripts.Calls
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Benzinga.OpenApiClient.Models.DomainCallsListResponse>(requestInfo, global::Soenneker.Benzinga.OpenApiClient.Models.DomainCallsListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetConferenceCalls200ResponseSchema>(requestInfo, global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetConferenceCalls200ResponseSchema.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Retrieve a list of calls with optional filtering and pagination. By default, only COMPLETED calls are returned. Use status=ALL to return all statuses, or status=SCHEDULED for upcoming calls that have not started yet.Each call in the list carries its metadata and its transcripts&apos; text only. Segments, summary, recordings (audio/HLS), PDF and asset links, and participants are not included; fetch them per call from GET /api/v1/transcripts/calls/{call_id}. With info_only=true the transcripts are left out as well.A page with no matching calls is a 200 with &quot;data&quot;: [] and the usual pagination. An unknown status, or a from/to that is not a valid date, is a 400.
