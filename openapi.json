@@ -6870,7 +6870,8 @@
         ],
         "servers": [
           {
-            "url": "/"
+            "url": "https://api.benzinga.com",
+            "description": "PROD"
           }
         ]
       }
@@ -6979,7 +6980,8 @@
         ],
         "servers": [
           {
-            "url": "/"
+            "url": "https://api.benzinga.com",
+            "description": "PROD"
           }
         ]
       }
@@ -7098,7 +7100,8 @@
         ],
         "servers": [
           {
-            "url": "/"
+            "url": "https://api.benzinga.com",
+            "description": "PROD"
           }
         ]
       }
@@ -7167,7 +7170,8 @@
         ],
         "servers": [
           {
-            "url": "/"
+            "url": "https://api.benzinga.com",
+            "description": "PROD"
           }
         ]
       }
