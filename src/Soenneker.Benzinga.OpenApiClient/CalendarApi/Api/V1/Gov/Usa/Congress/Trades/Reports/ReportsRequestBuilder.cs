@@ -22,7 +22,7 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Gov.Usa.Congress.T
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReportsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar-api/api/v1/gov/usa/congress/trades/reports{?chamber*,date*,date_from*,date_to*,fields*,page*,pageSize*,search_keys*,search_keys_type*,updated_since*}", pathParameters)
+        public ReportsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar-api/api/v1/gov/usa/congress/trades/reports{?chamber*,date*,date_from*,date_to*,fields*,page*,pagesize*,search_keys*,search_keys_type*,updated_since*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Gov.Usa.Congress.T
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ReportsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar-api/api/v1/gov/usa/congress/trades/reports{?chamber*,date*,date_from*,date_to*,fields*,page*,pageSize*,search_keys*,search_keys_type*,updated_since*}", rawUrl)
+        public ReportsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar-api/api/v1/gov/usa/congress/trades/reports{?chamber*,date*,date_from*,date_to*,fields*,page*,pagesize*,search_keys*,search_keys_type*,updated_since*}", rawUrl)
         {
         }
         /// <summary>
@@ -40,6 +40,7 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Gov.Usa.Congress.T
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.CalendarApiGetGovernmentTradeReports401ResponseSchemaError">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,6 +55,7 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Gov.Usa.Congress.T
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Benzinga.OpenApiClient.Models.CalendarApiGetGovernmentTradeReports401ResponseSchemaError.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -97,15 +99,15 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Gov.Usa.Congress.T
             /// <summary>Chamber</summary>
             [QueryParameter("chamber")]
             public global::Soenneker.Benzinga.OpenApiClient.Models.CalendarApiGetGovernmentTradeReportsChamberParameter? Chamber { get; set; }
-            /// <summary>Date</summary>
+            /// <summary>Date in YYYY-MM-DD format</summary>
             [QueryParameter("date")]
-            public long? Date { get; set; }
-            /// <summary>Date from</summary>
+            public Date? Date { get; set; }
+            /// <summary>Start date in YYYY-MM-DD format</summary>
             [QueryParameter("date_from")]
-            public long? DateFrom { get; set; }
-            /// <summary>Date to</summary>
+            public Date? DateFrom { get; set; }
+            /// <summary>End date in YYYY-MM-DD format</summary>
             [QueryParameter("date_to")]
-            public long? DateTo { get; set; }
+            public Date? DateTo { get; set; }
             /// <summary>Fields</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,12 +118,12 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Gov.Usa.Congress.T
             [QueryParameter("fields")]
             public string Fields { get; set; }
 #endif
-            /// <summary>Page number</summary>
+            /// <summary>Page number. Starts at 0</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
-            /// <summary>Page size</summary>
-            [QueryParameter("pageSize")]
-            public int? PageSize { get; set; }
+            /// <summary>Number of results returned</summary>
+            [QueryParameter("pagesize")]
+            public int? Pagesize { get; set; }
             /// <summary>Search keys</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

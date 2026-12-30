@@ -22,7 +22,7 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Sec.Insider_transa
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public OwnersRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar-api/api/v1/sec/insider_transactions/owners{?chamber*,date*,date_from*,date_to*,display*,fields*,page*,pagesize*,search_keys*,search_keys_type*,updated_since*}", pathParameters)
+        public OwnersRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar-api/api/v1/sec/insider_transactions/owners{?date*,date_from*,date_to*,fields*,page*,pagesize*,search_keys*,search_keys_type*,updated_since*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Sec.Insider_transa
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public OwnersRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar-api/api/v1/sec/insider_transactions/owners{?chamber*,date*,date_from*,date_to*,display*,fields*,page*,pagesize*,search_keys*,search_keys_type*,updated_since*}", rawUrl)
+        public OwnersRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/calendar-api/api/v1/sec/insider_transactions/owners{?date*,date_from*,date_to*,fields*,page*,pagesize*,search_keys*,search_keys_type*,updated_since*}", rawUrl)
         {
         }
         /// <summary>
@@ -40,6 +40,7 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Sec.Insider_transa
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.CalendarApiGetInsiderTransactionOwner401ResponseSchemaError">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,6 +55,7 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Sec.Insider_transa
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Benzinga.OpenApiClient.Models.CalendarApiGetInsiderTransactionOwner401ResponseSchemaError.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -94,9 +96,6 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Sec.Insider_transa
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OwnersRequestBuilderGetQueryParameters 
         {
-            /// <summary>Chamber</summary>
-            [QueryParameter("chamber")]
-            public global::Soenneker.Benzinga.OpenApiClient.Models.CalendarApiGetInsiderTransactionOwnerChamberParameter? Chamber { get; set; }
             /// <summary>Date in YYYY-MM-DD format</summary>
             [QueryParameter("date")]
             public Date? Date { get; set; }
@@ -106,9 +105,6 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Sec.Insider_transa
             /// <summary>End date in YYYY-MM-DD format</summary>
             [QueryParameter("date_to")]
             public Date? DateTo { get; set; }
-            /// <summary>Display</summary>
-            [QueryParameter("display")]
-            public global::Soenneker.Benzinga.OpenApiClient.Models.CalendarApiGetInsiderTransactionOwnerDisplayParameter? Display { get; set; }
             /// <summary>Fields</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

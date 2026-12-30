@@ -34,7 +34,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Ba
         {
         }
         /// <summary>
-        /// The balance sheet, by reporting period.The response also includes the `company` block.
+        /// The balance sheet, by reporting period.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetBalanceSheet200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Ba
             return await RequestAdapter.SendAsync<global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetBalanceSheet200Response>(requestInfo, global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetBalanceSheet200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The balance sheet, by reporting period.The response also includes the `company` block.
+        /// The balance sheet, by reporting period.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Ba
             return new global::Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.BalanceSheet.BalanceSheetRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The balance sheet, by reporting period.The response also includes the `company` block.
+        /// The balance sheet, by reporting period.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BalanceSheetRequestBuilderGetQueryParameters 

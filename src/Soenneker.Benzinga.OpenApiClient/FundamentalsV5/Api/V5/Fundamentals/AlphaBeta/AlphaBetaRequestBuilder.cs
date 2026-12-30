@@ -34,7 +34,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Al
         {
         }
         /// <summary>
-        /// Alpha and beta against a benchmark over 36, 48, 60 or 120 months. Default: 60 months.The response also includes the `company` block.
+        /// Alpha and beta against a benchmark over 36, 48, 60 or 120 months. Default: 60 months.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetAlphaBeta200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Al
             return await RequestAdapter.SendAsync<global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetAlphaBeta200Response>(requestInfo, global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetAlphaBeta200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Alpha and beta against a benchmark over 36, 48, 60 or 120 months. Default: 60 months.The response also includes the `company` block.
+        /// Alpha and beta against a benchmark over 36, 48, 60 or 120 months. Default: 60 months.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Al
             return new global::Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.AlphaBeta.AlphaBetaRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Alpha and beta against a benchmark over 36, 48, 60 or 120 months. Default: 60 months.The response also includes the `company` block.
+        /// Alpha and beta against a benchmark over 36, 48, 60 or 120 months. Default: 60 months.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AlphaBetaRequestBuilderGetQueryParameters 

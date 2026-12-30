@@ -41,6 +41,7 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Bulls_bears_say
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.CalendarApiGetBullsSayBearsSayV1403ResponseSchemaError">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -57,6 +58,7 @@ namespace Soenneker.Benzinga.OpenApiClient.CalendarApi.Api.V1.Bulls_bears_say
             {
                 { "400", global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::Soenneker.Benzinga.OpenApiClient.Models.CalendarApiGetBullsSayBearsSayV1403ResponseSchemaError.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Benzinga.OpenApiClient.Models.ApiErrorResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },

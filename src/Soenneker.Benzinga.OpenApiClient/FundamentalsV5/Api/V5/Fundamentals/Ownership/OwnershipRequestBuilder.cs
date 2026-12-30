@@ -34,7 +34,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Ow
         {
         }
         /// <summary>
-        /// Institutional and insider ownership, float and short interest.The response also includes the `company` block.
+        /// Institutional and insider ownership, float and short interest.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetOwnership200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Ow
             return await RequestAdapter.SendAsync<global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetOwnership200Response>(requestInfo, global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetOwnership200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Institutional and insider ownership, float and short interest.The response also includes the `company` block.
+        /// Institutional and insider ownership, float and short interest.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Ow
             return new global::Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Ownership.OwnershipRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Institutional and insider ownership, float and short interest.The response also includes the `company` block.
+        /// Institutional and insider ownership, float and short interest.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OwnershipRequestBuilderGetQueryParameters 

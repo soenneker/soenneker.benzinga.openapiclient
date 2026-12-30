@@ -34,7 +34,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Di
         {
         }
         /// <summary>
-        /// Dividend history.The response also includes the `company` block.
+        /// Dividend history.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetDividend200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Di
             return await RequestAdapter.SendAsync<global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetDividend200Response>(requestInfo, global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetDividend200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Dividend history.The response also includes the `company` block.
+        /// Dividend history.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Di
             return new global::Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Dividend.DividendRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Dividend history.The response also includes the `company` block.
+        /// Dividend history.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DividendRequestBuilderGetQueryParameters 

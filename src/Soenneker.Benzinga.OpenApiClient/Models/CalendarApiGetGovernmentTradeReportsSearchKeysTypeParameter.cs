@@ -8,13 +8,13 @@ namespace Soenneker.Benzinga.OpenApiClient.Models
     public enum CalendarApiGetGovernmentTradeReportsSearchKeysTypeParameter
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "\"report_id\"")]
+        [EnumMember(Value = "report_id")]
         #pragma warning disable CS1591
-        QuoteReportIdQuote,
+        ReportId,
         #pragma warning restore CS1591
-        [EnumMember(Value = "\"ticker\"")]
+        [EnumMember(Value = "ticker")]
         #pragma warning disable CS1591
-        QuoteTickerQuote,
+        Ticker,
         #pragma warning restore CS1591
     }
 }

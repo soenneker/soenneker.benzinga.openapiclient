@@ -34,7 +34,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Va
         {
         }
         /// <summary>
-        /// Daily valuation ratios: P/E, P/B, EV/EBITDA, yields and per-share figures.The response also includes the `company` block.
+        /// Daily valuation ratios: P/E, P/B, EV/EBITDA, yields and per-share figures.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetValuationRatios200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Va
             return await RequestAdapter.SendAsync<global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetValuationRatios200Response>(requestInfo, global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetValuationRatios200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Daily valuation ratios: P/E, P/B, EV/EBITDA, yields and per-share figures.The response also includes the `company` block.
+        /// Daily valuation ratios: P/E, P/B, EV/EBITDA, yields and per-share figures.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Va
             return new global::Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.ValuationRatios.ValuationRatiosRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Daily valuation ratios: P/E, P/B, EV/EBITDA, yields and per-share figures.The response also includes the `company` block.
+        /// Daily valuation ratios: P/E, P/B, EV/EBITDA, yields and per-share figures.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ValuationRatiosRequestBuilderGetQueryParameters 

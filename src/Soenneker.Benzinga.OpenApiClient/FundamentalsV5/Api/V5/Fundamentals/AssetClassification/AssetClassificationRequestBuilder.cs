@@ -34,7 +34,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.As
         {
         }
         /// <summary>
-        /// Sector, industry and sub-industry classification (GICS).The response also includes the `company` block.
+        /// Sector, industry and sub-industry classification (GICS).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetAssetClassification200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.As
             return await RequestAdapter.SendAsync<global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetAssetClassification200Response>(requestInfo, global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetAssetClassification200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sector, industry and sub-industry classification (GICS).The response also includes the `company` block.
+        /// Sector, industry and sub-industry classification (GICS).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.As
             return new global::Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.AssetClassification.AssetClassificationRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Sector, industry and sub-industry classification (GICS).The response also includes the `company` block.
+        /// Sector, industry and sub-industry classification (GICS).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AssetClassificationRequestBuilderGetQueryParameters 

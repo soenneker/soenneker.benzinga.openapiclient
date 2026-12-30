@@ -106,6 +106,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
+        '403':
+          description: The API key is valid but does not have access to this endpoint
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Unauthorized for Route
         '500':
           description: Internal Server Error
           content:
@@ -170,6 +190,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '403':
+          description: The API key is valid but does not have access to this endpoint
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Unauthorized for Route
         '404':
           description: A bull/bear case for the provided ticker symbol was not found
           content:
@@ -194,11 +224,9 @@ paths:
         distribution, and analyst counts based on recent analyst ratings.
       operationId: get-consensus-ratings-v1
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. This endpoint always returns JSON
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
@@ -261,6 +289,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Error
           content:
@@ -336,6 +374,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -433,6 +481,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -450,48 +508,50 @@ paths:
         periodic transaction reports filed by congressional members
       operationId: get-government-trade-reports
       parameters:
-        - description: Page number
+        - description: Page number. Starts at 0
           in: query
           name: page
           schema:
             type: integer
-        - description: Page size
+            default: 0
+        - description: Number of results returned
           in: query
-          name: pageSize
+          name: pagesize
           schema:
             type: integer
-        - description: Date from
+            default: 50
+        - description: Start date in YYYY-MM-DD format
           in: query
           name: date_from
           schema:
-            type: integer
-            format: int64
-        - description: Date to
+            type: string
+            format: date
+        - description: End date in YYYY-MM-DD format
           in: query
           name: date_to
           schema:
-            type: integer
-            format: int64
+            type: string
+            format: date
         - description: Updated since
           in: query
           name: updated_since
           schema:
             type: integer
             format: int64
-        - description: Date
+        - description: Date in YYYY-MM-DD format
           in: query
           name: date
           schema:
-            type: integer
-            format: int64
+            type: string
+            format: date
         - description: Chamber
           in: query
           name: chamber
           schema:
             type: string
             enum:
-              - '"House"'
-              - '"Senate"'
+              - House
+              - Senate
         - description: Fields
           in: query
           name: fields
@@ -503,8 +563,8 @@ paths:
           schema:
             type: string
             enum:
-              - '"report_id"'
-              - '"ticker"'
+              - report_id
+              - ticker
         - description: Search keys
           in: query
           name: search_keys
@@ -523,6 +583,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -580,14 +650,6 @@ paths:
           schema:
             type: string
             format: date
-        - description: Chamber
-          in: query
-          name: chamber
-          schema:
-            type: string
-            enum:
-              - House
-              - Senate
         - description: Fields
           in: query
           name: fields
@@ -642,6 +704,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -697,14 +769,6 @@ paths:
           schema:
             type: string
             format: date
-        - description: Chamber
-          in: query
-          name: chamber
-          schema:
-            type: string
-            enum:
-              - House
-              - Senate
         - description: Fields
           in: query
           name: fields
@@ -725,14 +789,6 @@ paths:
           name: search_keys
           schema:
             type: string
-        - description: Display
-          in: query
-          name: display
-          schema:
-            type: string
-            enum:
-              - flat
-              - nested
       responses:
         '200':
           description: Insider Transaction Owner
@@ -746,6 +802,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -815,6 +881,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -884,6 +960,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -972,6 +1058,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -1035,6 +1131,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/gitlab_benzinga_io_benzinga_bzgo_pkg_models_calendar-api.RemovedJSON'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Error
           content:
@@ -1057,16 +1163,13 @@ paths:
         analysts and investors.
       operationId: get-conference-calls
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
               - application/json
-            default: application/json
         - description: Page offset. For optimization, performance and technical reasons,
             page offsets are limited from 0 - 100000. Limit the query results by other
             parameters such as date
@@ -1131,6 +1234,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -1289,16 +1402,13 @@ paths:
         Earnings data is crucial for investors to assess company performance.
       operationId: get-earnings
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
               - application/json
-            default: application/json
         - description: Page offset. For optimization, performance and technical reasons,
             page offsets are limited from 0 - 100000. Limit the query results by other
             parameters such as date
@@ -1384,6 +1494,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -1406,16 +1526,13 @@ paths:
         metrics, and more.
       operationId: get-economics
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
               - application/json
-            default: application/json
         - description: Page offset. For optimization, performance and technical reasons,
             page offsets are limited from 0 - 100000. Limit the query results by other
             parameters such as date
@@ -1503,6 +1620,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -1525,11 +1652,9 @@ paths:
         and regulatory milestones.
       operationId: get-fda
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. This endpoint always returns JSON
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
@@ -1618,6 +1743,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -1641,16 +1776,13 @@ paths:
         performance.
       operationId: get-guidance
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
               - application/json
-            default: application/json
         - description: Page offset. For optimization, performance and technical reasons,
             page offsets are limited from 0 - 100000. Limit the query results by other
             parameters such as date
@@ -1739,6 +1871,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -1828,6 +1970,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -1850,16 +2002,13 @@ paths:
         consolidation activities.
       operationId: get-ma
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
               - application/json
-            default: application/json
         - description: Page offset. For optimization, performance and technical reasons,
             page offsets are limited from 0 - 100000. Limit the query results by other
             parameters such as date
@@ -1947,6 +2096,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -1969,16 +2128,13 @@ paths:
         at the initial offering date.
       operationId: get-offerings
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
               - application/json
-            default: application/json
         - description: Page offset. For optimization, performance and technical reasons,
             page offsets are limited from 0 - 100000. Limit the query results by other
             parameters such as date
@@ -2056,6 +2212,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -2078,16 +2244,13 @@ paths:
         when available.
       operationId: get-ratings
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
               - application/json
-            default: application/json
         - description: 'Comma-separated list of fields to return. Available fields:
             id, date, time, ticker, exchange, name, currency, action_pt, action_company,
             rating_current, pt_current, rating_prior, pt_prior, pt_pct_change, url,
@@ -2225,6 +2388,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -2308,6 +2481,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -2376,6 +2559,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -2398,16 +2591,13 @@ paths:
         information about whether the stock is optionable.
       operationId: get-splits
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
               - application/json
-            default: application/json
         - description: Page offset. For optimization, performance and technical reasons,
             page offsets are limited from 0 - 100000. Limit the query results by other
             parameters such as date
@@ -2494,6 +2684,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -2516,11 +2716,9 @@ paths:
         about dividend confirmation status and periodicity.'
       operationId: get-dividends-v22
       parameters:
-        - description: Specifies return format. Query parameters work the same for
-            both formats
+        - description: Response format. This endpoint always returns JSON
           in: header
           name: accept
-          required: true
           schema:
             type: string
             enum:
@@ -2632,6 +2830,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:
@@ -2742,6 +2950,16 @@ paths:
             text/xml:
               schema:
                 $ref: '#/components/schemas/api.ErrorResponse'
+        '401':
+          description: Authentication information is missing or invalid
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                example:
+                  - Access denied for user 0 "anonymous"
         '500':
           description: Internal Server Error
           content:

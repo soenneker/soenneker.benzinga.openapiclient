@@ -40,6 +40,7 @@ namespace Soenneker.Benzinga.OpenApiClient.LogoApi.Api.V2.Logos.Search
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.LogoApiBzhttpResp">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.LogoApiGetSearchLogos401Response">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.LogoApiBzhttpResp">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.LogoApiBzhttpResp">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -55,6 +56,7 @@ namespace Soenneker.Benzinga.OpenApiClient.LogoApi.Api.V2.Logos.Search
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Soenneker.Benzinga.OpenApiClient.Models.LogoApiBzhttpResp.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Benzinga.OpenApiClient.Models.LogoApiGetSearchLogos401Response.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Benzinga.OpenApiClient.Models.LogoApiBzhttpResp.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Benzinga.OpenApiClient.Models.LogoApiBzhttpResp.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },

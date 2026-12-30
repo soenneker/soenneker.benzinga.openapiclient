@@ -8,13 +8,13 @@ namespace Soenneker.Benzinga.OpenApiClient.Models
     public enum CalendarApiGetGovernmentTradeReportsChamberParameter
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "\"House\"")]
+        [EnumMember(Value = "House")]
         #pragma warning disable CS1591
-        QuoteHouseQuote,
+        House,
         #pragma warning restore CS1591
-        [EnumMember(Value = "\"Senate\"")]
+        [EnumMember(Value = "Senate")]
         #pragma warning disable CS1591
-        QuoteSenateQuote,
+        Senate,
         #pragma warning restore CS1591
     }
 }

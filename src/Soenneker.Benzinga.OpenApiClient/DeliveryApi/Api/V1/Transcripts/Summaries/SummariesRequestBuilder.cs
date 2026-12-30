@@ -53,6 +53,7 @@ namespace Soenneker.Benzinga.OpenApiClient.DeliveryApi.Api.V1.Transcripts.Summar
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetSummaries400ResponseSchema">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetSummaries401Response">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetSummaries500ResponseSchema">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,6 +68,7 @@ namespace Soenneker.Benzinga.OpenApiClient.DeliveryApi.Api.V1.Transcripts.Summar
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetSummaries400ResponseSchema.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetSummaries401Response.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Benzinga.OpenApiClient.Models.DeliveryApiGetSummaries500ResponseSchema.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },

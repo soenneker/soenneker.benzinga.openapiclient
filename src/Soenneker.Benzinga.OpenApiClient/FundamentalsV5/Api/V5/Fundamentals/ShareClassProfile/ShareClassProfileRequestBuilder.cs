@@ -34,7 +34,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Sh
         {
         }
         /// <summary>
-        /// Share class market cap, enterprise value and shares outstanding.The response also includes the `company` block.
+        /// Share class market cap, enterprise value and shares outstanding.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetShareClassProfile200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Sh
             return await RequestAdapter.SendAsync<global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetShareClassProfile200Response>(requestInfo, global::Soenneker.Benzinga.OpenApiClient.Models.FundamentalsV5GetShareClassProfile200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Share class market cap, enterprise value and shares outstanding.The response also includes the `company` block.
+        /// Share class market cap, enterprise value and shares outstanding.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.Sh
             return new global::Soenneker.Benzinga.OpenApiClient.FundamentalsV5.Api.V5.Fundamentals.ShareClassProfile.ShareClassProfileRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Share class market cap, enterprise value and shares outstanding.The response also includes the `company` block.
+        /// Share class market cap, enterprise value and shares outstanding.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ShareClassProfileRequestBuilderGetQueryParameters 

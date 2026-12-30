@@ -235,6 +235,38 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key is valid but does not have access to this endpoint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Unauthorized for Route"
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -336,6 +368,22 @@
               }
             }
           },
+          "403": {
+            "description": "The API key is valid but does not have access to this endpoint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Unauthorized for Route"
+                  ]
+                }
+              }
+            }
+          },
           "404": {
             "description": "A bull/bear case for the provided ticker symbol was not found",
             "content": {
@@ -382,8 +430,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. This endpoint always returns JSON",
             "schema": {
               "enum": [
                 "application/json"
@@ -476,6 +523,22 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/api.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -594,6 +657,22 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/api.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -751,6 +830,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -790,8 +885,8 @@
             "description": "Chamber",
             "schema": {
               "enum": [
-                "\"House\"",
-                "\"Senate\""
+                "House",
+                "Senate"
               ],
               "type": "string"
             }
@@ -799,28 +894,28 @@
           {
             "name": "date",
             "in": "query",
-            "description": "Date",
+            "description": "Date in YYYY-MM-DD format",
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string",
+              "format": "date"
             }
           },
           {
             "name": "date_from",
             "in": "query",
-            "description": "Date from",
+            "description": "Start date in YYYY-MM-DD format",
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string",
+              "format": "date"
             }
           },
           {
             "name": "date_to",
             "in": "query",
-            "description": "Date to",
+            "description": "End date in YYYY-MM-DD format",
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string",
+              "format": "date"
             }
           },
           {
@@ -834,17 +929,19 @@
           {
             "name": "page",
             "in": "query",
-            "description": "Page number",
+            "description": "Page number. Starts at 0",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "default": 0
             }
           },
           {
-            "name": "pageSize",
+            "name": "pagesize",
             "in": "query",
-            "description": "Page size",
+            "description": "Number of results returned",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "default": 50
             }
           },
           {
@@ -861,8 +958,8 @@
             "description": "Search keys type",
             "schema": {
               "enum": [
-                "\"report_id\"",
-                "\"ticker\""
+                "report_id",
+                "ticker"
               ],
               "type": "string"
             }
@@ -894,6 +991,22 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/api.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -940,18 +1053,6 @@
               "enum": [
                 "filings",
                 "transactions"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "name": "chamber",
-            "in": "query",
-            "description": "Chamber",
-            "schema": {
-              "enum": [
-                "House",
-                "Senate"
               ],
               "type": "string"
             }
@@ -1073,6 +1174,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -1107,18 +1224,6 @@
         "operationId": "calendar_api_get_insider_transaction_owner",
         "parameters": [
           {
-            "name": "chamber",
-            "in": "query",
-            "description": "Chamber",
-            "schema": {
-              "enum": [
-                "House",
-                "Senate"
-              ],
-              "type": "string"
-            }
-          },
-          {
             "name": "date",
             "in": "query",
             "description": "Date in YYYY-MM-DD format",
@@ -1143,18 +1248,6 @@
             "schema": {
               "type": "string",
               "format": "date"
-            }
-          },
-          {
-            "name": "display",
-            "in": "query",
-            "description": "Display",
-            "schema": {
-              "enum": [
-                "flat",
-                "nested"
-              ],
-              "type": "string"
             }
           },
           {
@@ -1231,6 +1324,22 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/api.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -1343,6 +1452,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -1447,6 +1572,22 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/api.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -1587,6 +1728,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -1683,6 +1840,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Error",
             "content": {
@@ -1724,14 +1897,12 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -1823,6 +1994,22 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/api.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -2065,14 +2252,12 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -2195,6 +2380,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -2236,14 +2437,12 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -2371,6 +2570,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -2412,8 +2627,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. This endpoint always returns JSON",
             "schema": {
               "enum": [
                 "application/json"
@@ -2537,6 +2751,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -2578,14 +2808,12 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -2707,6 +2935,22 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/api.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -2858,6 +3102,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -2899,14 +3159,12 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -3031,6 +3289,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3072,14 +3346,12 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -3191,6 +3463,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3232,14 +3520,12 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -3426,6 +3712,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3562,6 +3864,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3674,6 +3992,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3715,14 +4049,12 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -3847,6 +4179,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3888,8 +4236,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. This endpoint always returns JSON",
             "schema": {
               "enum": [
                 "application/json"
@@ -4040,6 +4387,22 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/api.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -4207,6 +4570,22 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/api.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -4472,6 +4851,48 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable filter - screenerQuery/moversQuery rejected by the movers service (its message is returned in errors[].value)",
             "content": {
@@ -4661,6 +5082,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/bzhttp.Resp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
                 }
               }
             }
@@ -5824,6 +6287,48 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -6079,6 +6584,48 @@
               "application/json": {
                 "schema": {
                   "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
                 }
               }
             }
@@ -6849,6 +7396,48 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -6942,6 +7531,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/domain.CallDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
                 }
               }
             }
@@ -7079,6 +7710,48 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -7132,6 +7805,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/domain.Summaries"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
                 }
               }
             }
@@ -7639,7 +8354,7 @@
           "Fundamentals v5"
         ],
         "summary": "Financials",
-        "description": "Balance sheet, income statement and cash flow statement, grouped by reporting period.\n\nThe response also includes the `company` block.",
+        "description": "Balance sheet, income statement and cash flow statement, grouped by reporting period.",
         "operationId": "fundamentals_v5_getFinancials",
         "parameters": [
           {
@@ -7809,7 +8524,7 @@
           "Fundamentals v5"
         ],
         "summary": "Balance Sheet",
-        "description": "The balance sheet, by reporting period.\n\nThe response also includes the `company` block.",
+        "description": "The balance sheet, by reporting period.",
         "operationId": "fundamentals_v5_getBalanceSheet",
         "parameters": [
           {
@@ -7973,7 +8688,7 @@
           "Fundamentals v5"
         ],
         "summary": "Income Statement",
-        "description": "The income statement, by reporting period.\n\nThe response also includes the `company` block.",
+        "description": "The income statement, by reporting period.",
         "operationId": "fundamentals_v5_getIncomeStatement",
         "parameters": [
           {
@@ -8137,7 +8852,7 @@
           "Fundamentals v5"
         ],
         "summary": "Cash Flow",
-        "description": "The cash flow statement, by reporting period.\n\nThe response also includes the `company` block.",
+        "description": "The cash flow statement, by reporting period.",
         "operationId": "fundamentals_v5_getCashFlow",
         "parameters": [
           {
@@ -8301,7 +9016,7 @@
           "Fundamentals v5"
         ],
         "summary": "Ratios",
-        "description": "Valuation, earning and operation ratios together.\n\nThe response also includes the `company` block.",
+        "description": "Valuation, earning and operation ratios together.",
         "operationId": "fundamentals_v5_getRatios",
         "parameters": [
           {
@@ -8455,7 +9170,7 @@
           "Fundamentals v5"
         ],
         "summary": "Valuation Ratios",
-        "description": "Daily valuation ratios: P/E, P/B, EV/EBITDA, yields and per-share figures.\n\nThe response also includes the `company` block.",
+        "description": "Daily valuation ratios: P/E, P/B, EV/EBITDA, yields and per-share figures.",
         "operationId": "fundamentals_v5_getValuationRatios",
         "parameters": [
           {
@@ -8597,7 +9312,7 @@
           "Fundamentals v5"
         ],
         "summary": "Earning Ratios",
-        "description": "EPS and dividend growth, by reporting period.\n\nThe response also includes the `company` block.",
+        "description": "EPS and dividend growth, by reporting period.",
         "operationId": "fundamentals_v5_getEarningRatios",
         "parameters": [
           {
@@ -8739,7 +9454,7 @@
           "Fundamentals v5"
         ],
         "summary": "Operation Ratios",
-        "description": "Margins, returns, turnover, leverage and growth, by reporting period.\n\nThe response also includes the `company` block.",
+        "description": "Margins, returns, turnover, leverage and growth, by reporting period.",
         "operationId": "fundamentals_v5_getOperationRatios",
         "parameters": [
           {
@@ -8881,7 +9596,7 @@
           "Fundamentals v5"
         ],
         "summary": "Earning Reports",
-        "description": "EPS, share counts and dividends per share, by reporting period.\n\nThe response also includes the `company` block.",
+        "description": "EPS, share counts and dividends per share, by reporting period.",
         "operationId": "fundamentals_v5_getEarningsReports",
         "parameters": [
           {
@@ -9023,7 +9738,7 @@
           "Fundamentals v5"
         ],
         "summary": "Ownership",
-        "description": "Institutional and insider ownership, float and short interest.\n\nThe response also includes the `company` block.",
+        "description": "Institutional and insider ownership, float and short interest.",
         "operationId": "fundamentals_v5_getOwnership",
         "parameters": [
           {
@@ -9165,7 +9880,7 @@
           "Fundamentals v5"
         ],
         "summary": "Company",
-        "description": "Company identifiers and attributes.\n\nThe response also includes the `company` block.",
+        "description": "Company identifiers and attributes.",
         "operationId": "fundamentals_v5_getCompany",
         "parameters": [
           {
@@ -9301,7 +10016,7 @@
           "Fundamentals v5"
         ],
         "summary": "Company Profile",
-        "description": "Company description, address, contacts and size.\n\nThe response also includes the `company` block.",
+        "description": "Company description, address, contacts and size.",
         "operationId": "fundamentals_v5_getCompanyProfile",
         "parameters": [
           {
@@ -9440,7 +10155,7 @@
           "Fundamentals v5"
         ],
         "summary": "Share Class",
-        "description": "Share class identifiers and listing details.\n\nThe response also includes the `company` block.",
+        "description": "Share class identifiers and listing details.",
         "operationId": "fundamentals_v5_getShareClass",
         "parameters": [
           {
@@ -9579,7 +10294,7 @@
           "Fundamentals v5"
         ],
         "summary": "Share Class Profile",
-        "description": "Share class market cap, enterprise value and shares outstanding.\n\nThe response also includes the `company` block.",
+        "description": "Share class market cap, enterprise value and shares outstanding.",
         "operationId": "fundamentals_v5_getShareClassProfile",
         "parameters": [
           {
@@ -9718,7 +10433,7 @@
           "Fundamentals v5"
         ],
         "summary": "Asset Classification",
-        "description": "Sector, industry and sub-industry classification (GICS).\n\nThe response also includes the `company` block.",
+        "description": "Sector, industry and sub-industry classification (GICS).",
         "operationId": "fundamentals_v5_getAssetClassification",
         "parameters": [
           {
@@ -9857,7 +10572,7 @@
           "Fundamentals v5"
         ],
         "summary": "Alpha Beta",
-        "description": "Alpha and beta against a benchmark over 36, 48, 60 or 120 months. Default: 60 months.\n\nThe response also includes the `company` block.",
+        "description": "Alpha and beta against a benchmark over 36, 48, 60 or 120 months. Default: 60 months.",
         "operationId": "fundamentals_v5_getAlphaBeta",
         "parameters": [
           {
@@ -9999,7 +10714,7 @@
           "Fundamentals v5"
         ],
         "summary": "Dividends",
-        "description": "Dividend history.\n\nThe response also includes the `company` block.",
+        "description": "Dividend history.",
         "operationId": "fundamentals_v5_getDividend",
         "parameters": [
           {
@@ -10141,7 +10856,7 @@
           "Fundamentals v5"
         ],
         "summary": "Splits",
-        "description": "Stock split history.\n\nThe response also includes the `company` block.",
+        "description": "Stock split history.",
         "operationId": "fundamentals_v5_getSplit",
         "parameters": [
           {
@@ -10385,6 +11100,48 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found - no logos found matching the criteria",
             "content": {
@@ -10516,6 +11273,48 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found - no logos found for the specified search keys",
             "content": {
@@ -10602,15 +11401,13 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specify return format",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json",
                 "application/xml"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -10852,17 +11649,18 @@
               }
             }
           },
-          "499": {
-            "description": "Request Context Cancelled",
+          "401": {
+            "description": "Authentication information is missing or invalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "string"
-                }
-              },
-              "text/xml": {
-                "schema": {
-                  "type": "string"
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -10908,8 +11706,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format",
-            "required": true,
+            "description": "Response format. This endpoint always returns JSON",
             "schema": {
               "enum": [
                 "application/json"
@@ -10973,12 +11770,18 @@
               }
             }
           },
-          "499": {
-            "description": "Request Context Cancelled",
+          "401": {
+            "description": "Authentication information is missing or invalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "string"
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -11029,15 +11832,13 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specify return format",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json",
                 "application/xml"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -11112,17 +11913,18 @@
               }
             }
           },
-          "499": {
-            "description": "Request Context Cancelled",
+          "401": {
+            "description": "Authentication information is missing or invalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "string"
-                }
-              },
-              "text/xml": {
-                "schema": {
-                  "type": "string"
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -11249,6 +12051,22 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found - no data available for specified parameters",
             "content": {
@@ -11298,15 +12116,13 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specify return format",
-            "required": true,
+            "description": "Response format. Send `application/json` to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "enum": [
                 "application/json",
                 "application/xml"
               ],
-              "type": "string",
-              "default": "application/json"
+              "type": "string"
             }
           },
           {
@@ -11537,17 +12353,18 @@
               }
             }
           },
-          "499": {
-            "description": "Request Context Cancelled",
+          "401": {
+            "description": "Authentication information is missing or invalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "string"
-                }
-              },
-              "text/xml": {
-                "schema": {
-                  "type": "string"
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "Access denied for user 0 \"anonymous\""
+                  ]
                 }
               }
             }
@@ -11593,8 +12410,7 @@
           {
             "name": "interval",
             "in": "query",
-            "description": "Time interval for aggregating trend data. Supported values: 10m (10 minutes), 1h (1 hour), 1d (1 day). Required.",
-            "required": true,
+            "description": "Time interval for aggregating trend data. Supported values: 10m (10 minutes), 1h (1 hour), 1d (1 day).",
             "schema": {
               "type": "string"
             }
@@ -11613,15 +12429,6 @@
             "description": "Number of results per page. Default: 1000. Maximum: 1000",
             "schema": {
               "type": "integer"
-            }
-          },
-          {
-            "name": "source",
-            "in": "query",
-            "description": "Data source filter for trend calculation. Supported values: all (all sources combined), clickstream (user interaction data), logo (logo request data). Required.",
-            "required": true,
-            "schema": {
-              "type": "string"
             }
           },
           {
@@ -11654,11 +12461,53 @@
             }
           },
           "400": {
-            "description": "Bad request - missing or invalid required parameters (interval, tickers, or source)",
+            "description": "Bad request - missing or invalid tickers parameter",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ticker_trends_api_bzhttp.Resp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
                 }
               }
             }
@@ -11716,7 +12565,7 @@
             "name": "interval",
             "in": "query",
             "description": "Deprecated. Use timeframe instead. Time interval for aggregating trend data.",
-            "required": true,
+            "deprecated": true,
             "schema": {
               "type": "string"
             }
@@ -11735,15 +12584,6 @@
             "description": "Number of results per page. Default: 1000. Maximum: 1000",
             "schema": {
               "type": "integer"
-            }
-          },
-          {
-            "name": "source",
-            "in": "query",
-            "description": "Data source filter for trend calculation. Supported values: all (all sources combined), clickstream (user interaction data), logo (logo request data). Required.",
-            "required": true,
-            "schema": {
-              "type": "string"
             }
           },
           {
@@ -11791,11 +12631,53 @@
             }
           },
           "400": {
-            "description": "Bad request - missing or invalid source parameter, or invalid date/time format",
+            "description": "Bad request - invalid date/time format",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ticker_trends_api_bzhttp.Resp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "ok": false,
+                    "errors": [
+                      {
+                        "id": "hbiGJjhsSpnfhM8aBePyTB",
+                        "code": "auth_failed",
+                        "value": "authentication failed"
+                      }
+                    ]
+                  }
                 }
               }
             }

@@ -217,6 +217,26 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetAnalystInsightsV1401ResponseSchemaError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The API key is valid but does not have access to this endpoint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetAnalystInsightsV1403ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -318,6 +338,16 @@
               }
             }
           },
+          "403": {
+            "description": "The API key is valid but does not have access to this endpoint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetBullsSayBearsSayV1403ResponseSchemaError"
+                }
+              }
+            }
+          },
           "404": {
             "description": "A bull/bear case for the provided ticker symbol was not found",
             "content": {
@@ -364,8 +394,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. This endpoint always returns JSON",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -455,6 +484,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetConsensusRatingsV1401ResponseSchemaError"
                 }
               }
             }
@@ -575,6 +614,16 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetErxGaps401ResponseSchemaError"
                 }
               }
             }
@@ -724,6 +773,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetGovernmentTrades401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -768,28 +827,28 @@
           {
             "name": "date",
             "in": "query",
-            "description": "Date",
+            "description": "Date in YYYY-MM-DD format",
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string",
+              "format": "date"
             }
           },
           {
             "name": "date_from",
             "in": "query",
-            "description": "Date from",
+            "description": "Start date in YYYY-MM-DD format",
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string",
+              "format": "date"
             }
           },
           {
             "name": "date_to",
             "in": "query",
-            "description": "Date to",
+            "description": "End date in YYYY-MM-DD format",
             "schema": {
-              "type": "integer",
-              "format": "int64"
+              "type": "string",
+              "format": "date"
             }
           },
           {
@@ -803,17 +862,19 @@
           {
             "name": "page",
             "in": "query",
-            "description": "Page number",
+            "description": "Page number. Starts at 0",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "default": 0
             }
           },
           {
-            "name": "pageSize",
+            "name": "pagesize",
             "in": "query",
-            "description": "Page size",
+            "description": "Number of results returned",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "default": 50
             }
           },
           {
@@ -863,6 +924,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetGovernmentTradeReports401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -903,14 +974,6 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/CalendarApiGetInsiderTransactionViewTypeParameter"
-            }
-          },
-          {
-            "name": "chamber",
-            "in": "query",
-            "description": "Chamber",
-            "schema": {
-              "$ref": "#/components/schemas/CalendarApiGetInsiderTransactionChamberParameter"
             }
           },
           {
@@ -1020,6 +1083,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetInsiderTransaction401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -1054,14 +1127,6 @@
         "operationId": "CalendarApiGetInsiderTransactionOwner",
         "parameters": [
           {
-            "name": "chamber",
-            "in": "query",
-            "description": "Chamber",
-            "schema": {
-              "$ref": "#/components/schemas/CalendarApiGetInsiderTransactionOwnerChamberParameter"
-            }
-          },
-          {
             "name": "date",
             "in": "query",
             "description": "Date in YYYY-MM-DD format",
@@ -1086,14 +1151,6 @@
             "schema": {
               "type": "string",
               "format": "date"
-            }
-          },
-          {
-            "name": "display",
-            "in": "query",
-            "description": "Display",
-            "schema": {
-              "$ref": "#/components/schemas/CalendarApiGetInsiderTransactionOwnerDisplayParameter"
             }
           },
           {
@@ -1164,6 +1221,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetInsiderTransactionOwner401ResponseSchemaError"
                 }
               }
             }
@@ -1276,6 +1343,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetBlockTradeV1401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -1380,6 +1457,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetHaltResumeV1401ResponseSchemaError"
                 }
               }
             }
@@ -1517,6 +1604,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetOptionActivityV1401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -1603,6 +1700,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetRemoved401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Error",
             "content": {
@@ -1644,8 +1751,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -1741,6 +1847,16 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetConferenceCalls401ResponseSchemaError"
                 }
               }
             }
@@ -1960,8 +2076,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -2077,6 +2192,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetEarnings401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -2118,8 +2243,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -2246,6 +2370,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetEconomics401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -2287,8 +2421,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. This endpoint always returns JSON",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -2405,6 +2538,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetFda401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -2446,8 +2589,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -2559,6 +2701,16 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetGuidance401ResponseSchemaError"
                 }
               }
             }
@@ -2712,6 +2864,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetIposV21401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -2753,8 +2915,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -2870,6 +3031,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetMa401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -2911,8 +3082,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -3020,6 +3190,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetOfferings401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3061,8 +3241,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -3232,6 +3411,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetRatings401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3370,6 +3559,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetRatingsAnalysts401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3484,6 +3683,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetRatingsFirms401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3525,8 +3734,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -3642,6 +3850,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetSplits401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -3683,8 +3901,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format. Query parameters work the same for both formats",
-            "required": true,
+            "description": "Response format. This endpoint always returns JSON",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -3812,6 +4029,16 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetDividendsV22401ResponseSchemaError"
                 }
               }
             }
@@ -3970,6 +4197,16 @@
               "text/xml": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarApiGetEvents401ResponseSchemaError"
                 }
               }
             }
@@ -4233,6 +4470,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataApiProxyGetMovers401Response"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Unprocessable filter - screenerQuery/moversQuery rejected by the movers service (its message is returned in errors[].value)",
             "content": {
@@ -4422,6 +4669,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BzhttpResp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataApiProxyGetShortInterest401Response"
                 }
               }
             }
@@ -5579,6 +5836,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataApiProxyGetBarsV2401Response"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error",
             "content": {
@@ -5830,6 +6097,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DataApiProxyGetQuoteDelayedV2400ResponseSchemaError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataApiProxyGetQuoteDelayedV2401Response"
                 }
               }
             }
@@ -6584,6 +6861,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryApiGetConferenceCalls401Response"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -6674,6 +6961,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DomainCallDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryApiGetConferenceCallById401Response"
                 }
               }
             }
@@ -6801,6 +7098,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryApiGetSummaries401Response"
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -6851,6 +7158,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DomainSummaries"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryApiGetSummaryByCallId401Response"
                 }
               }
             }
@@ -7210,7 +7527,7 @@
           "Fundamentals v5"
         ],
         "summary": "Financials",
-        "description": "Balance sheet, income statement and cash flow statement, grouped by reporting period.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Balance sheet, income statement and cash flow statement, grouped by reporting period.",
         "operationId": "FundamentalsV5GetFinancials",
         "parameters": [
           {
@@ -7316,7 +7633,7 @@
           "Fundamentals v5"
         ],
         "summary": "Balance Sheet",
-        "description": "The balance sheet, by reporting period.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "The balance sheet, by reporting period.",
         "operationId": "FundamentalsV5GetBalanceSheet",
         "parameters": [
           {
@@ -7422,7 +7739,7 @@
           "Fundamentals v5"
         ],
         "summary": "Income Statement",
-        "description": "The income statement, by reporting period.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "The income statement, by reporting period.",
         "operationId": "FundamentalsV5GetIncomeStatement",
         "parameters": [
           {
@@ -7528,7 +7845,7 @@
           "Fundamentals v5"
         ],
         "summary": "Cash Flow",
-        "description": "The cash flow statement, by reporting period.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "The cash flow statement, by reporting period.",
         "operationId": "FundamentalsV5GetCashFlow",
         "parameters": [
           {
@@ -7634,7 +7951,7 @@
           "Fundamentals v5"
         ],
         "summary": "Ratios",
-        "description": "Valuation, earning and operation ratios together.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Valuation, earning and operation ratios together.",
         "operationId": "FundamentalsV5GetRatios",
         "parameters": [
           {
@@ -7740,7 +8057,7 @@
           "Fundamentals v5"
         ],
         "summary": "Valuation Ratios",
-        "description": "Daily valuation ratios: P/E, P/B, EV/EBITDA, yields and per-share figures.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Daily valuation ratios: P/E, P/B, EV/EBITDA, yields and per-share figures.",
         "operationId": "FundamentalsV5GetValuationRatios",
         "parameters": [
           {
@@ -7846,7 +8163,7 @@
           "Fundamentals v5"
         ],
         "summary": "Earning Ratios",
-        "description": "EPS and dividend growth, by reporting period.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "EPS and dividend growth, by reporting period.",
         "operationId": "FundamentalsV5GetEarningRatios",
         "parameters": [
           {
@@ -7952,7 +8269,7 @@
           "Fundamentals v5"
         ],
         "summary": "Operation Ratios",
-        "description": "Margins, returns, turnover, leverage and growth, by reporting period.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Margins, returns, turnover, leverage and growth, by reporting period.",
         "operationId": "FundamentalsV5GetOperationRatios",
         "parameters": [
           {
@@ -8058,7 +8375,7 @@
           "Fundamentals v5"
         ],
         "summary": "Earning Reports",
-        "description": "EPS, share counts and dividends per share, by reporting period.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "EPS, share counts and dividends per share, by reporting period.",
         "operationId": "FundamentalsV5GetEarningsReports",
         "parameters": [
           {
@@ -8164,7 +8481,7 @@
           "Fundamentals v5"
         ],
         "summary": "Ownership",
-        "description": "Institutional and insider ownership, float and short interest.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Institutional and insider ownership, float and short interest.",
         "operationId": "FundamentalsV5GetOwnership",
         "parameters": [
           {
@@ -8270,7 +8587,7 @@
           "Fundamentals v5"
         ],
         "summary": "Company",
-        "description": "Company identifiers and attributes.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Company identifiers and attributes.",
         "operationId": "FundamentalsV5GetCompany",
         "parameters": [
           {
@@ -8376,7 +8693,7 @@
           "Fundamentals v5"
         ],
         "summary": "Company Profile",
-        "description": "Company description, address, contacts and size.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Company description, address, contacts and size.",
         "operationId": "FundamentalsV5GetCompanyProfile",
         "parameters": [
           {
@@ -8482,7 +8799,7 @@
           "Fundamentals v5"
         ],
         "summary": "Share Class",
-        "description": "Share class identifiers and listing details.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Share class identifiers and listing details.",
         "operationId": "FundamentalsV5GetShareClass",
         "parameters": [
           {
@@ -8588,7 +8905,7 @@
           "Fundamentals v5"
         ],
         "summary": "Share Class Profile",
-        "description": "Share class market cap, enterprise value and shares outstanding.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Share class market cap, enterprise value and shares outstanding.",
         "operationId": "FundamentalsV5GetShareClassProfile",
         "parameters": [
           {
@@ -8694,7 +9011,7 @@
           "Fundamentals v5"
         ],
         "summary": "Asset Classification",
-        "description": "Sector, industry and sub-industry classification (GICS).\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Sector, industry and sub-industry classification (GICS).",
         "operationId": "FundamentalsV5GetAssetClassification",
         "parameters": [
           {
@@ -8800,7 +9117,7 @@
           "Fundamentals v5"
         ],
         "summary": "Alpha Beta",
-        "description": "Alpha and beta against a benchmark over 36, 48, 60 or 120 months. Default: 60 months.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Alpha and beta against a benchmark over 36, 48, 60 or 120 months. Default: 60 months.",
         "operationId": "FundamentalsV5GetAlphaBeta",
         "parameters": [
           {
@@ -8906,7 +9223,7 @@
           "Fundamentals v5"
         ],
         "summary": "Dividends",
-        "description": "Dividend history.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Dividend history.",
         "operationId": "FundamentalsV5GetDividend",
         "parameters": [
           {
@@ -9012,7 +9329,7 @@
           "Fundamentals v5"
         ],
         "summary": "Splits",
-        "description": "Stock split history.\n\nThe response also includes the \u0060company\u0060 block.",
+        "description": "Stock split history.",
         "operationId": "FundamentalsV5GetSplit",
         "parameters": [
           {
@@ -9220,6 +9537,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoApiLogoBulkSync401Response"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found - no logos found matching the criteria",
             "content": {
@@ -9351,6 +9678,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoApiGetSearchLogos401Response"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found - no logos found for the specified search keys",
             "content": {
@@ -9436,8 +9773,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specify return format",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/NewsApiGetNewsAcceptParameter"
             }
@@ -9655,17 +9991,12 @@
               }
             }
           },
-          "499": {
-            "description": "Request Context Cancelled",
+          "401": {
+            "description": "Authentication information is missing or invalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NewsApiGetNews499ResponseSchemaError"
-                }
-              },
-              "text/xml": {
-                "schema": {
-                  "$ref": "#/components/schemas/NewsApiGetNews499XmlResponseSchema"
+                  "$ref": "#/components/schemas/NewsApiGetNews401ResponseSchemaError"
                 }
               }
             }
@@ -9711,8 +10042,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specifies return format",
-            "required": true,
+            "description": "Response format. This endpoint always returns JSON",
             "schema": {
               "$ref": "#/components/schemas/ApplicationJsonAccept"
             }
@@ -9766,12 +10096,12 @@
               }
             }
           },
-          "499": {
-            "description": "Request Context Cancelled",
+          "401": {
+            "description": "Authentication information is missing or invalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NewsApiGetRemovedNews499ResponseSchemaError"
+                  "$ref": "#/components/schemas/NewsApiGetRemovedNews401ResponseSchemaError"
                 }
               }
             }
@@ -9822,8 +10152,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specify return format",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/NewsApiGetNewsByNodeIdAcceptParameter"
             }
@@ -9887,17 +10216,12 @@
               }
             }
           },
-          "499": {
-            "description": "Request Context Cancelled",
+          "401": {
+            "description": "Authentication information is missing or invalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NewsApiGetNewsByNodeId499ResponseSchemaError"
-                }
-              },
-              "text/xml": {
-                "schema": {
-                  "$ref": "#/components/schemas/NewsApiGetNewsByNodeId499XmlResponseSchema"
+                  "$ref": "#/components/schemas/NewsApiGetNewsByNodeId401ResponseSchemaError"
                 }
               }
             }
@@ -10018,6 +10342,16 @@
               }
             }
           },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsquantifiedApiGetNewsquantifiedData401ResponseSchemaError"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Not found - no data available for specified parameters",
             "content": {
@@ -10064,8 +10398,7 @@
           {
             "name": "accept",
             "in": "header",
-            "description": "Specify return format",
-            "required": true,
+            "description": "Response format. Send \u0060application/json\u0060 to get JSON. Without this header, this endpoint returns XML",
             "schema": {
               "$ref": "#/components/schemas/PressReleasesApiGetPressReleasesAcceptParameter"
             }
@@ -10267,17 +10600,12 @@
               }
             }
           },
-          "499": {
-            "description": "Request Context Cancelled",
+          "401": {
+            "description": "Authentication information is missing or invalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PressReleasesApiGetPressReleases499ResponseSchemaError"
-                }
-              },
-              "text/xml": {
-                "schema": {
-                  "$ref": "#/components/schemas/PressReleasesApiGetPressReleases499XmlResponseSchema"
+                  "$ref": "#/components/schemas/PressReleasesApiGetPressReleases401ResponseSchemaError"
                 }
               }
             }
@@ -10323,8 +10651,7 @@
           {
             "name": "interval",
             "in": "query",
-            "description": "Time interval for aggregating trend data. Supported values: 10m (10 minutes), 1h (1 hour), 1d (1 day). Required.",
-            "required": true,
+            "description": "Time interval for aggregating trend data. Supported values: 10m (10 minutes), 1h (1 hour), 1d (1 day).",
             "schema": {
               "type": "string"
             }
@@ -10343,15 +10670,6 @@
             "description": "Number of results per page. Default: 1000. Maximum: 1000",
             "schema": {
               "type": "integer"
-            }
-          },
-          {
-            "name": "source",
-            "in": "query",
-            "description": "Data source filter for trend calculation. Supported values: all (all sources combined), clickstream (user interaction data), logo (logo request data). Required.",
-            "required": true,
-            "schema": {
-              "type": "string"
             }
           },
           {
@@ -10384,11 +10702,21 @@
             }
           },
           "400": {
-            "description": "Bad request - missing or invalid required parameters (interval, tickers, or source)",
+            "description": "Bad request - missing or invalid tickers parameter",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TickerTrendsApiBzhttpResp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TickerTrendsApiGetTickerTrendData401Response"
                 }
               }
             }
@@ -10446,7 +10774,7 @@
             "name": "interval",
             "in": "query",
             "description": "Deprecated. Use timeframe instead. Time interval for aggregating trend data.",
-            "required": true,
+            "deprecated": true,
             "schema": {
               "type": "string"
             }
@@ -10465,15 +10793,6 @@
             "description": "Number of results per page. Default: 1000. Maximum: 1000",
             "schema": {
               "type": "integer"
-            }
-          },
-          {
-            "name": "source",
-            "in": "query",
-            "description": "Data source filter for trend calculation. Supported values: all (all sources combined), clickstream (user interaction data), logo (logo request data). Required.",
-            "required": true,
-            "schema": {
-              "type": "string"
             }
           },
           {
@@ -10521,11 +10840,21 @@
             }
           },
           "400": {
-            "description": "Bad request - missing or invalid source parameter, or invalid date/time format",
+            "description": "Bad request - invalid date/time format",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TickerTrendsApiBzhttpResp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication information is missing or invalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TickerTrendsApiGetTickerTrendListData401Response"
                 }
               }
             }
@@ -19363,6 +19692,198 @@
           }
         }
       },
+      "DataApiProxyGetMovers401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataApiProxyGetMovers401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
+      "DataApiProxyGetShortInterest401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataApiProxyGetShortInterest401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
+      "DataApiProxyGetBarsV2401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataApiProxyGetBarsV2401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
+      "DataApiProxyGetQuoteDelayedV2401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataApiProxyGetQuoteDelayedV2401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
+      "DeliveryApiGetConferenceCalls401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryApiGetConferenceCalls401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
+      "DeliveryApiGetConferenceCallById401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryApiGetConferenceCallById401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
+      "DeliveryApiGetSummaries401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryApiGetSummaries401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
+      "DeliveryApiGetSummaryByCallId401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeliveryApiGetSummaryByCallId401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
       "FundamentalsV5GetFundamentals200Response": {
         "type": "object",
         "properties": {
@@ -19591,6 +20112,102 @@
           }
         }
       },
+      "LogoApiLogoBulkSync401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LogoApiLogoBulkSync401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
+      "LogoApiGetSearchLogos401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LogoApiGetSearchLogos401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
+      "TickerTrendsApiGetTickerTrendData401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TickerTrendsApiGetTickerTrendData401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
+      "TickerTrendsApiGetTickerTrendListData401Response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TickerTrendsApiGetTickerTrendListData401ResponseErrorsItem"
+            }
+          }
+        },
+        "example": {
+          "ok": false,
+          "errors": [
+            {
+              "id": "hbiGJjhsSpnfhM8aBePyTB",
+              "code": "auth_failed",
+              "value": "authentication failed"
+            }
+          ]
+        }
+      },
       "WebhookApiGetWebhookTest200Response": {
         "type": "object",
         "properties": {
@@ -19644,6 +20261,249 @@
         "items": {
           "type": "string"
         }
+      },
+      "CalendarApiGetAnalystInsightsV1401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetAnalystInsightsV1403ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Unauthorized for Route"
+        ]
+      },
+      "CalendarApiGetBullsSayBearsSayV1403ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Unauthorized for Route"
+        ]
+      },
+      "CalendarApiGetConsensusRatingsV1401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetErxGaps401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetGovernmentTrades401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetGovernmentTradeReports401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetInsiderTransaction401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetInsiderTransactionOwner401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetBlockTradeV1401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetHaltResumeV1401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetOptionActivityV1401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetRemoved401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetConferenceCalls401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetEarnings401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetEconomics401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetFda401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetGuidance401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetIposV21401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetMa401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetOfferings401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetRatings401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetRatingsAnalysts401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetRatingsFirms401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetSplits401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetDividendsV22401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
+      "CalendarApiGetEvents401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
       },
       "DataApiProxyGetMovers500ResponseSchema": {
         "type": "object"
@@ -19868,11 +20728,14 @@
       "NewsApiGetNews400XmlResponseSchema": {
         "type": "string"
       },
-      "NewsApiGetNews499ResponseSchema": {
-        "type": "string"
-      },
-      "NewsApiGetNews499XmlResponseSchema": {
-        "type": "string"
+      "NewsApiGetNews401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
       },
       "NewsApiGetNews500ResponseSchema": {
         "type": "string"
@@ -19892,8 +20755,14 @@
       "NewsApiGetRemovedNews400ResponseSchema": {
         "type": "string"
       },
-      "NewsApiGetRemovedNews499ResponseSchema": {
-        "type": "string"
+      "NewsApiGetRemovedNews401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
       },
       "NewsApiGetRemovedNews500ResponseSchema": {
         "type": "string"
@@ -19913,11 +20782,14 @@
       "NewsApiGetNewsByNodeId400XmlResponseSchema": {
         "type": "string"
       },
-      "NewsApiGetNewsByNodeId499ResponseSchema": {
-        "type": "string"
-      },
-      "NewsApiGetNewsByNodeId499XmlResponseSchema": {
-        "type": "string"
+      "NewsApiGetNewsByNodeId401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
       },
       "NewsApiGetNewsByNodeId500ResponseSchema": {
         "type": "string"
@@ -19937,6 +20809,15 @@
           "$ref": "#/components/schemas/NewsquantifiedApiGetNewsquantifiedData400ResponseSchemaItem"
         }
       },
+      "NewsquantifiedApiGetNewsquantifiedData401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
+      },
       "NewsquantifiedApiGetNewsquantifiedData500ResponseSchema": {
         "type": "array",
         "items": {
@@ -19955,11 +20836,14 @@
       "PressReleasesApiGetPressReleases400XmlResponseSchema": {
         "type": "string"
       },
-      "PressReleasesApiGetPressReleases499ResponseSchema": {
-        "type": "string"
-      },
-      "PressReleasesApiGetPressReleases499XmlResponseSchema": {
-        "type": "string"
+      "PressReleasesApiGetPressReleases401ResponseSchema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "example": [
+          "Access denied for user 0 \u0022anonymous\u0022"
+        ]
       },
       "PressReleasesApiGetPressReleases500ResponseSchema": {
         "type": "string"
@@ -20009,6 +20893,118 @@
       "TickerTrendsApiBzhttpRespDataProperty": {
         "type": "object",
         "additionalProperties": {}
+      },
+      "DataApiProxyGetMovers401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "DataApiProxyGetShortInterest401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "DataApiProxyGetBarsV2401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "DataApiProxyGetQuoteDelayedV2401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "DeliveryApiGetConferenceCalls401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "DeliveryApiGetConferenceCallById401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "DeliveryApiGetSummaries401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "DeliveryApiGetSummaryByCallId401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
       },
       "FundamentalsV5GetFundamentals200ResponseResultItem": {
         "type": "object",
@@ -20639,6 +21635,62 @@
           }
         }
       },
+      "LogoApiLogoBulkSync401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "LogoApiGetSearchLogos401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "TickerTrendsApiGetTickerTrendData401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "TickerTrendsApiGetTickerTrendListData401ResponseErrorsItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
       "NewsquantifiedApiGetNewsquantifiedData400ResponseSchemaItem": {
         "type": "object"
       },
@@ -20946,29 +21998,15 @@
       },
       "CalendarApiGetGovernmentTradeReportsChamberParameter": {
         "enum": [
-          "\u0022House\u0022",
-          "\u0022Senate\u0022"
+          "House",
+          "Senate"
         ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "CalendarApiGetGovernmentTradeReportsChamberParameter",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "\u0022House\u0022",
-              "name": "QuoteHouseQuote"
-            },
-            {
-              "value": "\u0022Senate\u0022",
-              "name": "QuoteSenateQuote"
-            }
-          ]
-        }
+        "type": "string"
       },
       "CalendarApiGetGovernmentTradeReportsSearchKeysTypeParameter": {
         "enum": [
-          "\u0022report_id\u0022",
-          "\u0022ticker\u0022"
+          "report_id",
+          "ticker"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -20976,12 +22014,12 @@
           "modelAsString": false,
           "values": [
             {
-              "value": "\u0022report_id\u0022",
-              "name": "QuoteReportIdQuote"
+              "value": "report_id",
+              "name": "ReportId"
             },
             {
-              "value": "\u0022ticker\u0022",
-              "name": "QuoteTickerQuote"
+              "value": "ticker",
+              "name": "Ticker"
             }
           ]
         }
@@ -21006,13 +22044,6 @@
             }
           ]
         }
-      },
-      "CalendarApiGetInsiderTransactionChamberParameter": {
-        "enum": [
-          "House",
-          "Senate"
-        ],
-        "type": "string"
       },
       "CalendarApiGetInsiderTransactionDisplayParameter": {
         "enum": [
@@ -21062,34 +22093,6 @@
             {
               "value": "id",
               "name": "Id"
-            }
-          ]
-        }
-      },
-      "CalendarApiGetInsiderTransactionOwnerChamberParameter": {
-        "enum": [
-          "House",
-          "Senate"
-        ],
-        "type": "string"
-      },
-      "CalendarApiGetInsiderTransactionOwnerDisplayParameter": {
-        "enum": [
-          "flat",
-          "nested"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "CalendarApiGetInsiderTransactionOwnerDisplayParameter",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "flat",
-              "name": "Flat"
-            },
-            {
-              "value": "nested",
-              "name": "Nested"
             }
           ]
         }
@@ -22023,6 +23026,411 @@
           "$ref": "#/components/schemas/AnalystReportsRawTextApiGetAnalystReportsRawTextData500ResponseSchema"
         }
       },
+      "CalendarApiGetAnalystInsightsV1401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetAnalystInsightsV1401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetAnalystInsightsV1401ResponseSchema"
+        }
+      },
+      "CalendarApiGetAnalystInsightsV1403ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetAnalystInsightsV1403ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetAnalystInsightsV1403ResponseSchema"
+        }
+      },
+      "CalendarApiGetBullsSayBearsSayV1403ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetBullsSayBearsSayV1403ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetBullsSayBearsSayV1403ResponseSchema"
+        }
+      },
+      "CalendarApiGetConsensusRatingsV1401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetConsensusRatingsV1401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetConsensusRatingsV1401ResponseSchema"
+        }
+      },
+      "CalendarApiGetErxGaps401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetErxGaps401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetErxGaps401ResponseSchema"
+        }
+      },
+      "CalendarApiGetGovernmentTrades401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetGovernmentTrades401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetGovernmentTrades401ResponseSchema"
+        }
+      },
+      "CalendarApiGetGovernmentTradeReports401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetGovernmentTradeReports401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetGovernmentTradeReports401ResponseSchema"
+        }
+      },
+      "CalendarApiGetInsiderTransaction401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetInsiderTransaction401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetInsiderTransaction401ResponseSchema"
+        }
+      },
+      "CalendarApiGetInsiderTransactionOwner401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetInsiderTransactionOwner401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetInsiderTransactionOwner401ResponseSchema"
+        }
+      },
+      "CalendarApiGetBlockTradeV1401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetBlockTradeV1401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetBlockTradeV1401ResponseSchema"
+        }
+      },
+      "CalendarApiGetHaltResumeV1401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetHaltResumeV1401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetHaltResumeV1401ResponseSchema"
+        }
+      },
+      "CalendarApiGetOptionActivityV1401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetOptionActivityV1401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetOptionActivityV1401ResponseSchema"
+        }
+      },
+      "CalendarApiGetRemoved401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetRemoved401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetRemoved401ResponseSchema"
+        }
+      },
+      "CalendarApiGetConferenceCalls401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetConferenceCalls401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetConferenceCalls401ResponseSchema"
+        }
+      },
+      "CalendarApiGetEarnings401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetEarnings401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetEarnings401ResponseSchema"
+        }
+      },
+      "CalendarApiGetEconomics401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetEconomics401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetEconomics401ResponseSchema"
+        }
+      },
+      "CalendarApiGetFda401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetFda401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetFda401ResponseSchema"
+        }
+      },
+      "CalendarApiGetGuidance401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetGuidance401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetGuidance401ResponseSchema"
+        }
+      },
+      "CalendarApiGetIposV21401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetIposV21401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetIposV21401ResponseSchema"
+        }
+      },
+      "CalendarApiGetMa401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetMa401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetMa401ResponseSchema"
+        }
+      },
+      "CalendarApiGetOfferings401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetOfferings401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetOfferings401ResponseSchema"
+        }
+      },
+      "CalendarApiGetRatings401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetRatings401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetRatings401ResponseSchema"
+        }
+      },
+      "CalendarApiGetRatingsAnalysts401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetRatingsAnalysts401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetRatingsAnalysts401ResponseSchema"
+        }
+      },
+      "CalendarApiGetRatingsFirms401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetRatingsFirms401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetRatingsFirms401ResponseSchema"
+        }
+      },
+      "CalendarApiGetSplits401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetSplits401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetSplits401ResponseSchema"
+        }
+      },
+      "CalendarApiGetDividendsV22401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetDividendsV22401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetDividendsV22401ResponseSchema"
+        }
+      },
+      "CalendarApiGetEvents401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetEvents401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/CalendarApiGetEvents401ResponseSchema"
+        }
+      },
       "DataApiProxyGetMovers500ResponseSchemaError": {
         "type": "object",
         "properties": {
@@ -22203,7 +23611,7 @@
           "$ref": "#/components/schemas/NewsApiGetNews400ResponseSchema"
         }
       },
-      "NewsApiGetNews499ResponseSchemaError": {
+      "NewsApiGetNews401ResponseSchemaError": {
         "type": "object",
         "properties": {
           "payload": {
@@ -22212,10 +23620,10 @@
         },
         "x-client-raw-error-media-type": "application/json",
         "x-client-raw-error-schema": {
-          "$ref": "#/components/schemas/NewsApiGetNews499ResponseSchema"
+          "$ref": "#/components/schemas/NewsApiGetNews401ResponseSchema"
         },
         "x-client-original-error-schema": {
-          "$ref": "#/components/schemas/NewsApiGetNews499ResponseSchema"
+          "$ref": "#/components/schemas/NewsApiGetNews401ResponseSchema"
         }
       },
       "NewsApiGetNews500ResponseSchemaError": {
@@ -22248,7 +23656,7 @@
           "$ref": "#/components/schemas/NewsApiGetRemovedNews400ResponseSchema"
         }
       },
-      "NewsApiGetRemovedNews499ResponseSchemaError": {
+      "NewsApiGetRemovedNews401ResponseSchemaError": {
         "type": "object",
         "properties": {
           "payload": {
@@ -22257,10 +23665,10 @@
         },
         "x-client-raw-error-media-type": "application/json",
         "x-client-raw-error-schema": {
-          "$ref": "#/components/schemas/NewsApiGetRemovedNews499ResponseSchema"
+          "$ref": "#/components/schemas/NewsApiGetRemovedNews401ResponseSchema"
         },
         "x-client-original-error-schema": {
-          "$ref": "#/components/schemas/NewsApiGetRemovedNews499ResponseSchema"
+          "$ref": "#/components/schemas/NewsApiGetRemovedNews401ResponseSchema"
         }
       },
       "NewsApiGetRemovedNews500ResponseSchemaError": {
@@ -22308,7 +23716,7 @@
           "$ref": "#/components/schemas/NewsApiGetNewsByNodeId400ResponseSchema"
         }
       },
-      "NewsApiGetNewsByNodeId499ResponseSchemaError": {
+      "NewsApiGetNewsByNodeId401ResponseSchemaError": {
         "type": "object",
         "properties": {
           "payload": {
@@ -22317,10 +23725,10 @@
         },
         "x-client-raw-error-media-type": "application/json",
         "x-client-raw-error-schema": {
-          "$ref": "#/components/schemas/NewsApiGetNewsByNodeId499ResponseSchema"
+          "$ref": "#/components/schemas/NewsApiGetNewsByNodeId401ResponseSchema"
         },
         "x-client-original-error-schema": {
-          "$ref": "#/components/schemas/NewsApiGetNewsByNodeId499ResponseSchema"
+          "$ref": "#/components/schemas/NewsApiGetNewsByNodeId401ResponseSchema"
         }
       },
       "NewsApiGetNewsByNodeId500ResponseSchemaError": {
@@ -22353,6 +23761,21 @@
           "$ref": "#/components/schemas/NewsquantifiedApiGetNewsquantifiedData400ResponseSchema"
         }
       },
+      "NewsquantifiedApiGetNewsquantifiedData401ResponseSchemaError": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "x-client-untyped-value": true
+          }
+        },
+        "x-client-raw-error-media-type": "application/json",
+        "x-client-raw-error-schema": {
+          "$ref": "#/components/schemas/NewsquantifiedApiGetNewsquantifiedData401ResponseSchema"
+        },
+        "x-client-original-error-schema": {
+          "$ref": "#/components/schemas/NewsquantifiedApiGetNewsquantifiedData401ResponseSchema"
+        }
+      },
       "NewsquantifiedApiGetNewsquantifiedData500ResponseSchemaError": {
         "type": "object",
         "properties": {
@@ -22383,7 +23806,7 @@
           "$ref": "#/components/schemas/PressReleasesApiGetPressReleases400ResponseSchema"
         }
       },
-      "PressReleasesApiGetPressReleases499ResponseSchemaError": {
+      "PressReleasesApiGetPressReleases401ResponseSchemaError": {
         "type": "object",
         "properties": {
           "payload": {
@@ -22392,10 +23815,10 @@
         },
         "x-client-raw-error-media-type": "application/json",
         "x-client-raw-error-schema": {
-          "$ref": "#/components/schemas/PressReleasesApiGetPressReleases499ResponseSchema"
+          "$ref": "#/components/schemas/PressReleasesApiGetPressReleases401ResponseSchema"
         },
         "x-client-original-error-schema": {
-          "$ref": "#/components/schemas/PressReleasesApiGetPressReleases499ResponseSchema"
+          "$ref": "#/components/schemas/PressReleasesApiGetPressReleases401ResponseSchema"
         }
       },
       "PressReleasesApiGetPressReleases500ResponseSchemaError": {
@@ -23045,6 +24468,249 @@
         "type": "string"
       }
     },
+    "CalendarApiGetAnalystInsightsV1401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetAnalystInsightsV1403Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Unauthorized for Route"
+      ]
+    },
+    "CalendarApiGetBullsSayBearsSayV1403Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Unauthorized for Route"
+      ]
+    },
+    "CalendarApiGetConsensusRatingsV1401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetErxGaps401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetGovernmentTrades401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetGovernmentTradeReports401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetInsiderTransaction401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetInsiderTransactionOwner401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetBlockTradeV1401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetHaltResumeV1401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetOptionActivityV1401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetRemoved401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetConferenceCalls401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetEarnings401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetEconomics401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetFda401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetGuidance401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetIposV21401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetMa401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetOfferings401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetRatings401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetRatingsAnalysts401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetRatingsFirms401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetSplits401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetDividendsV22401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
+    "CalendarApiGetEvents401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
+    },
     "DataApiProxyGetMovers500Response": {
       "type": "object"
     },
@@ -23274,11 +24940,14 @@
     "NewsApiGetNews400XmlResponse": {
       "type": "string"
     },
-    "NewsApiGetNews499Response": {
-      "type": "string"
-    },
-    "NewsApiGetNews499XmlResponse": {
-      "type": "string"
+    "NewsApiGetNews401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
     },
     "NewsApiGetNews500Response": {
       "type": "string"
@@ -23298,8 +24967,14 @@
     "NewsApiGetRemovedNews400Response": {
       "type": "string"
     },
-    "NewsApiGetRemovedNews499Response": {
-      "type": "string"
+    "NewsApiGetRemovedNews401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
     },
     "NewsApiGetRemovedNews500Response": {
       "type": "string"
@@ -23325,11 +25000,14 @@
     "NewsApiGetNewsByNodeId400XmlResponse": {
       "type": "string"
     },
-    "NewsApiGetNewsByNodeId499Response": {
-      "type": "string"
-    },
-    "NewsApiGetNewsByNodeId499XmlResponse": {
-      "type": "string"
+    "NewsApiGetNewsByNodeId401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
     },
     "NewsApiGetNewsByNodeId500Response": {
       "type": "string"
@@ -23348,6 +25026,15 @@
       "items": {
         "$ref": "#/components/schemas/NewsquantifiedApiGetNewsquantifiedData400ResponseItem"
       }
+    },
+    "NewsquantifiedApiGetNewsquantifiedData401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
     },
     "NewsquantifiedApiGetNewsquantifiedData500Response": {
       "type": "array",
@@ -23373,11 +25060,14 @@
     "PressReleasesApiGetPressReleases400XmlResponse": {
       "type": "string"
     },
-    "PressReleasesApiGetPressReleases499Response": {
-      "type": "string"
-    },
-    "PressReleasesApiGetPressReleases499XmlResponse": {
-      "type": "string"
+    "PressReleasesApiGetPressReleases401Response": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "example": [
+        "Access denied for user 0 \u0022anonymous\u0022"
+      ]
     },
     "PressReleasesApiGetPressReleases500Response": {
       "type": "string"

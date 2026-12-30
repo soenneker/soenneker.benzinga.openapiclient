@@ -28,7 +28,7 @@ namespace Soenneker.Benzinga.OpenApiClient.TickerTrendsApi.Api.V1.TrendingTicker
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TrendingTickersRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/ticker-trends-api/api/v1/trending-tickers?interval={interval}&source={source}&tickers={tickers}{&page*,pagesize*,timeframe*}", pathParameters)
+        public TrendingTickersRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/ticker-trends-api/api/v1/trending-tickers?tickers={tickers}{&interval*,page*,pagesize*,timeframe*}", pathParameters)
         {
         }
         /// <summary>
@@ -36,7 +36,7 @@ namespace Soenneker.Benzinga.OpenApiClient.TickerTrendsApi.Api.V1.TrendingTicker
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TrendingTickersRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/ticker-trends-api/api/v1/trending-tickers?interval={interval}&source={source}&tickers={tickers}{&page*,pagesize*,timeframe*}", rawUrl)
+        public TrendingTickersRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/ticker-trends-api/api/v1/trending-tickers?tickers={tickers}{&interval*,page*,pagesize*,timeframe*}", rawUrl)
         {
         }
         /// <summary>
@@ -46,6 +46,7 @@ namespace Soenneker.Benzinga.OpenApiClient.TickerTrendsApi.Api.V1.TrendingTicker
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.TickerTrendsApiBzhttpResp">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.TickerTrendsApiGetTickerTrendData401Response">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Benzinga.OpenApiClient.Models.ApiHttpapiTickerTrendApiResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -60,6 +61,7 @@ namespace Soenneker.Benzinga.OpenApiClient.TickerTrendsApi.Api.V1.TrendingTicker
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Soenneker.Benzinga.OpenApiClient.Models.TickerTrendsApiBzhttpResp.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Benzinga.OpenApiClient.Models.TickerTrendsApiGetTickerTrendData401Response.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Benzinga.OpenApiClient.Models.ApiHttpapiTickerTrendApiResponse.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -100,7 +102,7 @@ namespace Soenneker.Benzinga.OpenApiClient.TickerTrendsApi.Api.V1.TrendingTicker
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TrendingTickersRequestBuilderGetQueryParameters 
         {
-            /// <summary>Time interval for aggregating trend data. Supported values: 10m (10 minutes), 1h (1 hour), 1d (1 day). Required.</summary>
+            /// <summary>Time interval for aggregating trend data. Supported values: 10m (10 minutes), 1h (1 hour), 1d (1 day).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("interval")]
@@ -116,16 +118,6 @@ namespace Soenneker.Benzinga.OpenApiClient.TickerTrendsApi.Api.V1.TrendingTicker
             /// <summary>Number of results per page. Default: 1000. Maximum: 1000</summary>
             [QueryParameter("pagesize")]
             public int? Pagesize { get; set; }
-            /// <summary>Data source filter for trend calculation. Supported values: all (all sources combined), clickstream (user interaction data), logo (logo request data). Required.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-            [QueryParameter("source")]
-            public string? Source { get; set; }
-#nullable restore
-#else
-            [QueryParameter("source")]
-            public string Source { get; set; }
-#endif
             /// <summary>Comma-separated list of stock ticker symbols (e.g., AAPL,MSFT,TSLA) to retrieve trend data for. Required.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
